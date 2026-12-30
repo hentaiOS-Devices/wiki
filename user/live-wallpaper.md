@@ -4,7 +4,7 @@ description: The halo and its cells change every five seconds
 group: Features
 order: 1
 picture: wallpaper
-next: hide-icons
+next: clock
 ---
 
 The default wallpaper shows our halo. The cells around it play the Game of Life, one step every five seconds.

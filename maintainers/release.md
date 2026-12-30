@@ -7,6 +7,14 @@ order: 6
 
 The build comes out with public test keys. Every maintainer must sign releases with their own keys. You never get ours.
 
+## Make your keys
+
+Do this once, on your own computer. It makes the whole set, for the system apps, the modules and the updates:
+
+```sh
+vendor/helluva/tools/make_keys.sh KEYS "NAME ON THE CERTIFICATES"
+```
+
 ## Sign it
 
 Unpack the tools that you built with the release, then sign. Do both at the top of the source tree:

@@ -2,7 +2,7 @@
 title: Hide all notification icons
 description: A quiet status bar in Do Not Disturb
 group: Features
-order: 2
+order: 3
 picture: quiet
 next: chat-summaries
 art:

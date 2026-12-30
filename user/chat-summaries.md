@@ -2,7 +2,7 @@
 title: Chat summaries
 description: A long chat in one sentence
 group: Features
-order: 3
+order: 4
 picture: summaries
 next: windows
 ---

@@ -2,7 +2,7 @@
 title: Windows
 description: Apps side by side, like on a desktop
 group: Features
-order: 4
+order: 5
 picture: windows
 next: colors
 ---

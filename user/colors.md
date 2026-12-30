@@ -2,7 +2,7 @@
 title: Colors
 description: The system follows your wallpaper
 group: Features
-order: 5
+order: 6
 picture: colors
 ---
 
