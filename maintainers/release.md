@@ -1,0 +1,31 @@
+---
+title: Sign and release
+description: Your own keys, outside the source tree.
+group: From start to release
+order: 6
+---
+
+The build comes out with public test keys. A release needs yours.
+
+## Sign it
+
+Unpack the tools that you built with the release, then sign:
+
+```sh
+unzip -q ${OUT_DIR:-out}/soong/.intermediates/build/make/tools/otatools_package/otatools-package/*/gen/otatools.zip -d OTATOOLS
+vendor/helluva/tools/release.py --keys KEYS --otatools OTATOOLS --out RELEASE TARGET_FILES
+```
+
+`RELEASE` then has the signed target files, the OTA package and the fastboot package. Add `--previous` with the signed target files of an older release to get a small OTA too.
+
+> [!WARNING]
+> Keep `KEYS` outside the source tree and make a copy of it. Without these keys, nobody can update an installed device without a wipe.
+
+## When it stops
+
+- **The build is not user:** Build the [release](build.md) again with the `user` variant.
+- **A key is missing or public:** Make your own key for that name. The tool refuses the public test keys.
+
+## Before you publish
+
+[Check the release](check.md#check-a-release), install it on your own device over the last one, and see that your data is still there.
