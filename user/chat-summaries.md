@@ -21,6 +21,10 @@ A long chat becomes one sentence in the notification. It is off until you turn i
 > [!WARNING]
 > With a cloud model, the names and messages in a chat leave your device. The people who wrote them don't know this.
 
+## When it writes
+
+The system writes a summary while the screen is off, after a chat has been quiet for half a minute. The chat needs at least three new messages and some text to sum up.
+
 ## Dates in a chat
 
 A chat with a date or a time gets a button that adds an event or sets an alarm. This part works without a model.

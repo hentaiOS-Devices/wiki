@@ -11,7 +11,7 @@ On a tablet, apps can open in windows that you move and resize. The home screen 
 
 ## Open a window
 
-- **From an app:** Tap the small handle at the top of the app and choose the desktop view.
+- **From an app:** Tap the small handle at the top of the app and choose Desktop windowing.
 - **From the taskbar:** While you are on a desktop, each app that you open gets its own window.
 
 ## Keep them apart

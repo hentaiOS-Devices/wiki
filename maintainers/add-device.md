@@ -59,3 +59,5 @@ A tablet with a modem gets one more. See [Product files](product-files.md).
 ## If a value has no effect
 
 Our overlays win over the overlays on `vendor` and `odm`. If a value from your device tree does nothing, look for it in `vendor/helluva/overlay` first.
+
+With the system modules of Google, some apps have another package name, for example `com.google.android.wifi.resources`. An overlay for such an app needs a second version with that name. Install only the one that matches.

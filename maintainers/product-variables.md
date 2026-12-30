@@ -13,7 +13,7 @@ They change what goes into the image. Set them in `helluva_<device>.mk`, above t
 
 | Variable | Default | Effect |
 | --- | --- | --- |
-| `HELLUVA_SYSTEMUI` | `true` | `false` installs the System UI of AOSP. The depth effect goes too. |
+| `HELLUVA_SYSTEMUI` | `true` | `false` installs the System UI of AOSP. The depth effect goes too, and the large clock covers the halo. |
 | `HELLUVA_SETTINGS` | `true` | `false` installs the Settings of AOSP. Our pages for the pen, the keyboard and charging go too. |
 | `HELLUVA_SUMMARIES` | `true` | `false` leaves out the notification summaries. A device with 32-bit apps or without a 64-bit ARM processor needs that. |
 | `HELLUVA_CAMERA_APP` | `Aperture` | The camera app. It must override `Camera2`, or you get two of them. |

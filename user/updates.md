@@ -7,7 +7,7 @@ icon: system_update
 next: live-wallpaper
 ---
 
-An update goes over the old build. Photos, chats, apps and accounts stay.
+An update goes over the old build. Photos, chats, apps and accounts stay. Turn on [USB debugging](unlock.md#on-the-device) first if it is off.
 
 ## With a terminal
 

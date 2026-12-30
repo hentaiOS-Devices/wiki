@@ -6,7 +6,7 @@ order: 5
 next: release
 ---
 
-Do this each time, before the build goes on a device.
+Do this each time, before the build goes on a device. Run the tool at the top of the source tree.
 
 ## Check the build
 

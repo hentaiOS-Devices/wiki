@@ -10,8 +10,8 @@ The manifest is Android with our changes on top. Some of our repositories are op
 
 ## Accounts
 
-- **GitHub:** Has our changes and our apps.
-- **GitLab:** Has the Google parts, `vendor/gms` and `vendor/google_modules`. Add your SSH key there, because `repo` uses SSH for them.
+- **GitHub:** Has our changes and our apps. Some of the apps are private, so Git needs your login before you sync, for example with `gh auth setup-git`.
+- **Our GitLab:** Has the Google parts, `vendor/gms` and `vendor/google_modules`. This is our own server, not gitlab.com. You get the account from us. Add your SSH key there, because `repo` uses SSH for them.
 
 ## Sync the tree
 

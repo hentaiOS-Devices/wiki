@@ -9,14 +9,14 @@ The build comes out with public test keys. A release needs yours.
 
 ## Sign it
 
-Unpack the tools that you built with the release, then sign:
+Unpack the tools that you built with the release, then sign. Do both at the top of the source tree:
 
 ```sh
 unzip -q ${OUT_DIR:-out}/soong/.intermediates/build/make/tools/otatools_package/otatools-package/*/gen/otatools.zip -d OTATOOLS
 vendor/helluva/tools/release.py --keys KEYS --otatools OTATOOLS --out RELEASE TARGET_FILES
 ```
 
-`RELEASE` then has the signed target files, the OTA package and the fastboot package. Add `--previous` with the signed target files of an older release to get a small OTA too.
+`RELEASE` then has the signed target files, the OTA package and the fastboot package. Add `--previous` with the signed target files of an older release to get a small OTA too. The tool does not change the AVB keys.
 
 > [!WARNING]
 > Keep `KEYS` outside the source tree and make a copy of it. Without these keys, nobody can update an installed device without a wipe.
