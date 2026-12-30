@@ -12,7 +12,7 @@ The build comes out with public test keys. Every maintainer must sign releases w
 Do this once, on your own computer. It makes the whole set, for the system apps, the modules and the updates:
 
 ```sh
-vendor/helluva/tools/make_keys.sh KEYS "NAME ON THE CERTIFICATES"
+vendor/helluva/tools/make_keys.sh KEYS "YOUR NAME OR PROJECT"
 ```
 
 ## Sign it
