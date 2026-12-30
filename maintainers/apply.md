@@ -16,6 +16,10 @@ You keep one device alive: you build it, you test it, and you answer when it bre
 - **The sources:** Links to your device tree, your kernel and the vendor files.
 - **You:** What you maintained before. A first device is fine, if you can debug it.
 
+## Your keys
+
+You sign your releases with [your own keys](release.md). We never share ours, and we do not sign your builds.
+
 ## Where
 
 Write to us on [Telegram](https://t.me/hentaiOS). After we say yes, you get access to the repositories that are not public.

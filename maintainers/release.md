@@ -5,7 +5,7 @@ group: From start to release
 order: 6
 ---
 
-The build comes out with public test keys. A release needs yours.
+The build comes out with public test keys. Every maintainer must sign releases with their own keys. You never get ours.
 
 ## Sign it
 
@@ -20,6 +20,10 @@ vendor/helluva/tools/release.py --keys KEYS --otatools OTATOOLS --out RELEASE TA
 
 > [!WARNING]
 > Keep `KEYS` outside the source tree and make a copy of it. Without these keys, nobody can update an installed device without a wipe.
+
+## The first signed build
+
+A device with test keys cannot update to your keys. The recovery refuses the package, and Android refuses the old data of the system apps. Install the first signed build with the fastboot package and wipe the data. Do this before you have users.
 
 ## When it stops
 
