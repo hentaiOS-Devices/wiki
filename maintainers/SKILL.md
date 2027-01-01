@@ -10,7 +10,7 @@ Use Google's documentation and the selected AOSP release's source as the baselin
 1. Identify the product, build variant, device/SKU when relevant, and expected result. Inspect local checkout state and identify the repositories that own the change. Name any missing input and the step it blocks.
 2. Read only the note for the current decision:
 
-   - The helluvaOS manifest, product files, variables, build and signing: [Get the Source](helluvaOS/Get%20the%20Source.md), [Add a Device](helluvaOS/Add%20a%20Device.md), [Product Variables](helluvaOS/Product%20Variables.md), [Build helluvaOS](helluvaOS/Build%20helluvaOS.md) and [Sign and Release](helluvaOS/Sign%20and%20Release.md).
+   - The helluvaOS manifest, product files, variables, build and signing: [Get the Source](helluvaOS/Get%20the%20Source.md), [Add a Device](helluvaOS/Add%20a%20Device.md), [Product Variables](helluvaOS/Product%20Variables.md), [External GNSS Receivers](helluvaOS/External%20GNSS%20Receivers.md), [Build helluvaOS](helluvaOS/Build%20helluvaOS.md) and [Sign and Release](helluvaOS/Sign%20and%20Release.md).
    - Manifest planning: [Plan the First Manifest](references/Plan%20the%20First%20Manifest.md).
    - First checkout and build: [First Maintainer Run](references/First%20Maintainer%20Run.md). For build errors: [Build AOSP](references/Build%20AOSP.md).
    - Product inheritance, board flags, or image layout: [Design a Device Tree](references/Design%20a%20Device%20Tree.md). For a new board skeleton, see [Starter Device Tree](references/Starter%20Device%20Tree.md). For public reference implementations, see [Google Device Tree Patterns](references/Google%20Device%20Tree%20Patterns.md).

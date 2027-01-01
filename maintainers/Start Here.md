@@ -38,6 +38,7 @@ New maintainer? Start with [[Apply]], then [[First Maintainer Run]]. It takes yo
 | Change what goes into the image | [[Product Variables]] |
 | Add mobile data or calls to a tablet | [[Tablets with a Modem]] |
 | Describe the hinge, the states and the displays | [[Foldables]] |
+| Use a GPS receiver on a device without a GNSS chip | [[External GNSS Receivers]] |
 
 ## Design the device
 
