@@ -17,4 +17,4 @@ There is no public build yet, so this list is empty. It starts with the first on
 
 ## Your device isn't here
 
-Bring it yourself. The [maintainer wiki](../maintainers/index.md) starts with how to apply.
+Bring it yourself. The [maintainer wiki](../maintainers/Start%20Here.md) starts with how to apply.

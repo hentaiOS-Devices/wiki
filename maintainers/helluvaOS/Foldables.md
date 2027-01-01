@@ -1,10 +1,10 @@
 ---
-title: Foldables
-description: Hinge, states and displays
-group: Look it up
-order: 4
-icon: devices_fold
+tags:
+  - helluvaos/product
+  - helluvaos/display
 ---
+
+# Foldables
 
 Your device tree describes the hinge and the displays. `device/google/cuttlefish/shared/foldable` has examples of the first two files.
 
@@ -30,7 +30,7 @@ config_perDeviceStateRotationLockDefaults
 config_unfoldTransitionEnabled
 ```
 
-> [!WARNING]
+> [!warning]
 > `config_perDeviceStateRotationLockDefaults` must have four entries, in this order: folded, half folded, unfolded, rear display. With another number, Settings doesn't show the auto-rotate switches.
 
 ## Other states

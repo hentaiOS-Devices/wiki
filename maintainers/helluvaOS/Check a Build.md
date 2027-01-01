@@ -1,10 +1,9 @@
 ---
-title: Check a build
-description: One tool lists the problems before you put it on a device.
-group: From start to release
-order: 5
-next: release
+tags:
+  - helluvaos/testing
 ---
+
+# Check a Build
 
 Do this each time, before the build goes on a device. Run the tool at the top of the source tree.
 

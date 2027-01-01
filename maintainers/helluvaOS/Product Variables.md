@@ -1,11 +1,9 @@
 ---
-title: Product variables
-description: What goes into the image
-group: Look it up
-order: 2
-icon: tune
-next: modem
+tags:
+  - helluvaos/product
 ---
+
+# Product Variables
 
 They change what goes into the image. Set them in `helluva_<device>.mk`, above the line that adds our product.
 

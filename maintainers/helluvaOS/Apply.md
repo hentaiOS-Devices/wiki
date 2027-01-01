@@ -1,11 +1,9 @@
 ---
-title: Apply
-description: Tell us which device you have, and what already works on it.
-group: From start to release
-order: 1
-highlight: true
-next: source
+tags:
+  - helluvaos/onboarding
 ---
+
+# Apply
 
 You keep one device alive: you build it, you test it, and you answer when it breaks. We need to know a few things first.
 
@@ -18,7 +16,7 @@ You keep one device alive: you build it, you test it, and you answer when it bre
 
 ## Your keys
 
-You sign your releases with [your own keys](release.md). We never share ours, and we do not sign your builds.
+You sign your releases with [[Sign and Release|your own keys]]. We never share ours, and we do not sign your builds.
 
 ## Where
 

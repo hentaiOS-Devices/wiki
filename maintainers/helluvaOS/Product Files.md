@@ -1,11 +1,9 @@
 ---
-title: Product files
-description: Tablet, phone or foldable
-group: Look it up
-order: 1
-icon: description
-next: product-variables
+tags:
+  - helluvaos/product
 ---
+
+# Product Files
 
 Your makefile inherits one of these, after Android and your device. They are in `vendor/helluva/products`.
 

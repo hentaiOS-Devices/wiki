@@ -1,12 +1,12 @@
 ---
-title: Get the source
-description: Sync the tree with repo. The Google parts need an account.
-group: From start to release
-order: 2
-next: add-device
+tags:
+  - helluvaos/onboarding
+  - helluvaos/source
 ---
 
-The manifest is Android with our changes on top. Some of our repositories are open only to maintainers, so [apply](apply.md) first.
+# Get the Source
+
+The manifest is Android with our changes on top. Some of our repositories are open only to maintainers, so [[Apply|apply]] first.
 
 ## Accounts
 

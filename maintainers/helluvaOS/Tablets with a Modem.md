@@ -1,11 +1,10 @@
 ---
-title: Tablets with a modem
-description: Data only, or calls too
-group: Look it up
-order: 3
-icon: cell_tower
-next: foldables
+tags:
+  - helluvaos/product
+  - helluvaos/telephony
 ---
+
+# Tablets with a Modem
 
 Our product files bring the apps. The hardware side comes from your device tree.
 

@@ -1,9 +1,9 @@
 ---
-title: Sign and release
-description: Your own keys, outside the source tree.
-group: From start to release
-order: 6
+tags:
+  - helluvaos/release
 ---
+
+# Sign and Release
 
 The build comes out with public test keys. Every maintainer must sign releases with their own keys. You never get ours.
 
@@ -26,7 +26,7 @@ vendor/helluva/tools/release.py --keys KEYS --otatools OTATOOLS --out RELEASE TA
 
 `RELEASE` then has the signed target files, the OTA package and the fastboot package. Add `--previous` with the signed target files of an older release to get a small OTA too. The tool does not change the AVB keys.
 
-> [!WARNING]
+> [!warning]
 > Keep `KEYS` outside the source tree and make a copy of it. Without these keys, nobody can update an installed device without a wipe.
 
 ## The first signed build
@@ -35,9 +35,9 @@ A device with test keys cannot update to your keys. The recovery refuses the pac
 
 ## When it stops
 
-- **The build is not user:** Build the [release](build.md) again with the `user` variant.
+- **The build is not user:** Build the [[Build helluvaOS|release]] again with the `user` variant.
 - **A key is missing or public:** Make your own key for that name. The tool refuses the public test keys.
 
 ## Before you publish
 
-[Check the release](check.md#check-a-release), install it on your own device over the last one, and see that your data is still there.
+[[Check a Build#Check a release|Check the release]], install it on your own device over the last one, and see that your data is still there.

@@ -1,12 +1,9 @@
 ---
-title: Add a device
-description: "One makefile: Android, your device, then our product file."
-group: From start to release
-order: 3
-next: build
-art:
-  Product files: [tablet_android, smartphone, devices_fold]
+tags:
+  - helluvaos/devicetree
 ---
+
+# Add a Device
 
 One makefile puts it together: Android, your device, then helluvaOS.
 
@@ -43,7 +40,7 @@ COMMON_LUNCH_CHOICES := \
 
 ## Good to know
 
-> [!WARNING]
+> [!warning]
 > Leave out `aosp_product.mk` and `AllAudio.mk`. The build keeps the first copy of a file, so the AOSP sounds would replace ours.
 
 `cp4a` is the release configuration. It changes with the Android release.
@@ -54,7 +51,7 @@ COMMON_LUNCH_CHOICES := \
 - **Phone:** `helluva_phone.mk`
 - **Foldable phone:** `helluva_foldable.mk`
 
-A tablet with a modem gets one more. See [Product files](product-files.md).
+A tablet with a modem gets one more. See [[Product Files|Product files]].
 
 ## If a value has no effect
 
