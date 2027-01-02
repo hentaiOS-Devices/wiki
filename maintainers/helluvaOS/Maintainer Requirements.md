@@ -31,7 +31,6 @@ Read this before you [[Apply]]. "Must" is a rule. "Should" is what we strongly r
 - The build must conform to the Android CDD.
 - You must use the AOSP recovery. Do not ship a TWRP prebuilt.
 - You must not ship overlays or packages that are unused, broken, obsolete or untested, or "tweaks" that do nothing.
-- You must not add features in your device packages, such as KCAL or a forced Camera2 API. A feature that the stock firmware has is fine, for example an alert slider, screen-off gestures or stock audio processing. Do not ship Dolby products.
 - Patches outside your device tree must be few. Each one needs its author and a clear commit message, must be as small as you can make it, and must be needed to build, boot or run the device.
 
 ## Before you ship a build
