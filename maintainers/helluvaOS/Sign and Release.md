@@ -12,7 +12,7 @@ The build comes out with public test keys. Every maintainer must sign releases w
 Do this once, on your own computer. It makes the whole set, for the system apps, the modules and the updates.
 
 > [!warning]
-> Put the keys outside the source tree, and make a copy of them. Without these keys, nobody can update an installed device without a wipe. Run the commands on this page yourself: a coding agent must not make, read or use the keys.
+> Put the keys outside the source tree and keep a copy. If you lose them, nobody can update an installed device without a wipe. Run the commands on this page yourself. A coding agent must not make, read or use the keys.
 
 ```sh
 KEYS=/path/outside/the/source/tree
@@ -32,7 +32,7 @@ vendor/helluva/tools/release.py --keys "$KEYS" --otatools OTATOOLS --out RELEASE
 
 ## The first signed build
 
-A device with test keys cannot update to your keys. The recovery refuses the package, and Android refuses the old data of the system apps. Install the first signed build with the fastboot package and wipe the data. This erases the device, so save what you need and do it before you have users.
+A device with test keys cannot update to your keys. The recovery refuses the package, and Android refuses the old data of the system apps. Install the first signed build with the fastboot package and wipe the data. That erases the device, so save what you need first. Do this before you have users.
 
 ## When it stops
 

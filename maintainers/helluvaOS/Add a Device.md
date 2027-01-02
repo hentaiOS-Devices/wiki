@@ -42,7 +42,7 @@ COMMON_LUNCH_CHOICES := \
 
 Before you add a HAL to your device tree, look for it in the shared repositories, for example `hardware/xiaomi` and `hardware/google/pixel`. If it is there, use it:
 
-1. Add the repository to your [[Get the Source#Your own repositories|local manifest]]. A normal sync does not have these repositories. Some are private, so ask us for access and for the name.
+1. Add the repository to your [[Get the Source#Your own repositories|local manifest]]. A normal sync doesn't include these repositories. Some are private, so ask us for the name and for access.
 2. Add the namespace of the repository to `PRODUCT_SOONG_NAMESPACES`.
 3. Add the module to `PRODUCT_PACKAGES`.
 4. Change how it behaves through the hooks it has. The Xiaomi fingerprint HAL, for example, loads your `libudfpshandler.so`.

@@ -6,15 +6,15 @@ tags:
 
 # Pen and Keyboard Settings
 
-Does your device have its own pen or keyboard? Write one small service, and Settings shows a page for it. You do not write the page: helluvaSettings has it, and shows only what your service reports.
+Does your device have its own pen or keyboard? Write one small service and it gets its own page in Settings. The page itself is already in helluvaSettings, and it only shows what your service reports.
 
-The service and Settings talk through helluvaAccessory, an AIDL interface in `frameworks/libs/helluvaAccessory`. It is in the manifest.
+The two talk through helluvaAccessory, an AIDL interface. It's in the manifest, so after a sync you have it in `frameworks/libs/helluvaAccessory`.
 
 ## Before you start
 
-- **Input works first:** Android must already get the strokes and keys. This interface is only for settings and state. See [[Bring Up Input and Touch]].
-- **You can control the hardware:** Your driver, HAL or app can read the battery and set the backlight, the gestures or the vibration. helluvaAccessory does not do this part.
-- **It is the pen or keyboard of your device:** A USB or Bluetooth keyboard from a shop needs no service. Android has pages for it.
+- **Input works first:** Android must already get the strokes and keys. This interface only handles settings and state. If input doesn't work yet, go to [[Bring Up Input and Touch]].
+- **You can control the hardware:** Your driver, HAL or app can already read the battery and set things like the backlight, gestures or vibration. helluvaAccessory doesn't do that for you.
+- **It belongs to your device:** Any other USB or Bluetooth keyboard works without this. Android has its own pages for those.
 
 ## Who does what
 
@@ -26,11 +26,11 @@ The service and Settings talk through helluvaAccessory, an AIDL interface in `fr
 | `helluva-accessory`, the interface | `frameworks/libs/helluvaAccessory` |
 | The page, its texts and pictures, and the permission | helluvaSettings |
 
-The page is open only for a short time, and Settings disconnects from the service when it closes. So do not apply settings in the service. Store them, and let the part that talks to the hardware read them. That part must also apply them after a restart and after each connection.
+Settings disconnects from your service as soon as the page closes, so don't make the service apply the settings. Let it store them, and let the part that talks to the hardware read them. That part also has to apply them again after a restart and each time the accessory connects.
 
 ## Add the service
 
-1. Link the library into your app. The app must be in the system image, or Settings ignores the service.
+1. Link the library into your app. The app must be part of the system image, because Settings ignores services from any other app.
 
    ```text Android.bp
    android_app {
@@ -52,7 +52,7 @@ The page is open only for a short time, and Settings disconnects from the servic
    }
    ```
 
-2. Declare the service inside `<application>`. Keep the permission: without it, any app can change the settings. helluvaSettings defines it, so do not define it again.
+2. Declare the service inside `<application>`. Keep the permission, or any app can change the settings. helluvaSettings already defines it, so don't define it again.
 
    ```xml AndroidManifest.xml
    <service
@@ -65,8 +65,8 @@ The page is open only for a short time, and Settings disconnects from the servic
    </service>
    ```
 
-3. For a pen, use the action `com.helluva.accessory.PEN`. Have only one service for each action, because Settings uses the first one it finds.
-4. Give the app the permissions that it needs. The example below writes `Settings.Secure`, so its manifest needs `android.permission.WRITE_SECURE_SETTINGS`, and the allowlist needs the same line.
+3. For a pen, use the action `com.helluva.accessory.PEN`. Add only one service per action, because Settings takes the first one it finds.
+4. Give the app the permissions it needs. The example below writes to `Settings.Secure`, so it needs `android.permission.WRITE_SECURE_SETTINGS` in its manifest and in the allowlist:
 
    ```xml privapp-permissions-com.acme.keyboard.xml
    <permissions>
@@ -80,7 +80,7 @@ The page is open only for a short time, and Settings disconnects from the servic
 
 ## Example for a keyboard
 
-This service has a backlight with levels from 0 to 100. Replace the two marked parts with your hardware.
+This one has a backlight with levels from 0 to 100. Fill in the two parts marked "Your hardware".
 
 ```java KeyboardSettingsService.java
 package com.acme.keyboard;
@@ -173,7 +173,7 @@ public final class KeyboardSettingsService extends Service {
 
 ## What the page shows
 
-Report only what the hardware can do. An empty value hides its row.
+Only report what the hardware can do. Settings hides the rest.
 
 | Your service reports | Settings shows |
 | --- | --- |
@@ -182,21 +182,21 @@ Report only what the hardware can do. An empty value hides its row.
 | `firmwareVersion` is null | No firmware row |
 | `getBacklight()` returns null | No backlight |
 | `automaticSupported` is false | No switch for the automatic backlight |
-| `PenSettings.gestures` is empty | A text that no pen is there, and no gestures |
-| `supportedActions` of a gesture is empty | The gesture, but the user cannot change it |
+| `PenSettings.gestures` is empty | A note to pair a pen, and no gestures |
+| `supportedActions` of a gesture is empty | The gesture, but the user can't change it |
 | `maxSqueezeLevel` or `maxVibrationLevel` is 0 | No slider for it |
 | `maxMenuItems` is 0 | No shortcut menu |
 | `appKeysSupported` is false | No list of apps that get keys |
 
-The keyboard page also links to the Android pages for the layout and, if there is a touchpad, for the touchpad. Your service does nothing for them.
+The keyboard page also links to Android's own pages for the layout and the touchpad, if there is one. You don't have to do anything for those.
 
 ## Rules for the service
 
-- **Report at once:** Send the state to each new listener right after `registerListener`. Call `onStateChanged` after each change of the state, and `onSettingsChanged` after each change of a setting.
-- **Refuse bad values:** Throw `IllegalArgumentException` for a value that the hardware does not support. Settings then keeps the old value.
-- **Keep the settings:** They must stay when the pen or keyboard is not connected.
-- **Keyboard:** All users share the settings.
-- **Pen:** Each user has their own settings, but Settings always connects to the service of the system user. Take the user from the call, before you clear the identity:
+- **Report at once:** Send the state as soon as a listener registers. After that, call `onStateChanged` when the state changes and `onSettingsChanged` when a setting does.
+- **Refuse bad values:** If the hardware doesn't support a value, throw `IllegalArgumentException`. Settings then keeps the old one.
+- **Keep the settings:** They must survive when the pen or keyboard disconnects.
+- **Keyboard:** All users of the device share the settings.
+- **Pen:** Each user has their own settings, but Settings always connects to the service of the system user. Find out which user is calling before you clear the identity:
 
 ```java
 int user = UserHandle.getCallingUserId();
@@ -208,32 +208,34 @@ try {
 }
 ```
 
-- **Pen actions:** Your app does the action, for example Back or Screenshot. Settings only stores the choice through your service.
-- **The way to the page:** Your app can open the pen page with the action `com.helluva.accessory.action.PEN_SETTINGS`.
+- **Pen actions:** Settings only tells your service what the user picked. Going back or taking the screenshot is up to your app.
+- **Opening the page:** Your app can open the pen page with the action `com.helluva.accessory.action.PEN_SETTINGS`.
 
 ## Check it
 
-1. Ask Android for the service. Use the action of your accessory. You should see one service, and it is yours.
+1. Ask Android for the service, with the action of your accessory. You should see exactly one, and it should be yours.
 
    ```sh
    adb shell cmd package query-services --brief --user 0 -a com.helluva.accessory.KEYBOARD
    ```
 
-2. Open **Settings > Connected devices**. The entry is there. Settings looks for the service when it starts, so it can take a moment after the first boot.
-3. Disconnect and connect the accessory while the page is open. The state changes by itself.
-4. Change each setting, close Settings, and restart the device. The hardware must still do what you selected.
-5. For a pen, add a second user. Their settings must not change the settings of the first user.
+2. Open **Settings > Connected devices** and look for the entry. Settings looks for the service when it starts, so give it a moment after the first boot.
+3. Keep the page open, then disconnect and reconnect the accessory. The page should follow by itself.
+4. Change each setting, close Settings and restart the device. The hardware must still do what you picked.
+5. For a pen, add a second user and change their settings. The first user's settings must stay the same.
 
 | What you see | Look at |
 | --- | --- |
 | No entry in Settings | The action name, `PRODUCT_PACKAGES`, and that the app is in the system image |
-| The page closes at once | The service did not start, or the connection was refused. Read `adb logcat -s AccessoryFragment` and look for SELinux denials. |
-| A change jumps back | Your service threw an exception. The same log has it. |
-| The setting is stored, but the hardware ignores it | The part that talks to the hardware does not read it |
+| The page closes at once | The service didn't start, or the connection was refused. Read `adb logcat -s AccessoryFragment` and look for SELinux denials. |
+| A change jumps back | Your service threw an exception. It's in the same log. |
+| The setting is saved, but the hardware ignores it | The part that talks to the hardware doesn't read it |
 
 ## If something is missing
 
-The interface has no device names, texts or pictures, and nothing that Android controls already, for example the touchpad. If your hardware has a gesture or an action that is not in the list, ask us before you add it. Settings needs a label for each new value, and the page crashes without it.
+Does your hardware have a gesture or an action that isn't in the list? Ask us before you add it. Settings needs a label for each new value, and the page crashes without one.
+
+We keep device names, texts and pictures out of the interface, and anything that Android already controls, such as the touchpad.
 
 > [!warning]
-> The interface is not stable. Always build your app and Settings from the same source tree, and do not ship your app as a prebuilt.
+> The interface isn't stable. Always build your app and Settings from the same source tree, and don't ship your app as a prebuilt.
