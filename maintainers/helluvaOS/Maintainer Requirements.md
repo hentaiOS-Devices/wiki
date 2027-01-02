@@ -17,7 +17,7 @@ Read this before you [[Apply]]. "Must" is a rule. "Should" is what we strongly r
 
 ## Your sources
 
-- You must upload all device sources that your build uses to [hentaiOS-Devices](https://github.com/hentaiOS-Devices), and they must build as they are. Do not depend on outside repositories. Sony Open Devices repositories are the one exception.
+- You must upload all device sources that your build uses to [hentaiOS-Devices](https://github.com/hentaiOS-Devices), and they must build as they are. You can depend on an outside repository only if your device needs it and the core team has approved it.
 - The source that you upload must be the source that you build from.
 - You must keep copyrighted blobs, such as the Megvii face libraries, out of your public device tree. Proprietary dependencies come in only as binary files.
 - Your sources should be public.
