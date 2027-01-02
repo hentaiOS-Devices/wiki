@@ -54,7 +54,7 @@ The Android input system applies orientation-aware coordinate remapping for touc
 
 For internal power, volume, camera or headset-media keys, add a device-specific `.kl` that maps the driver's Linux key codes to Android key names. Check press and release, long press, simultaneous keys and screen-off wake behavior where the product supports it. Use `VIRTUAL` only for actual virtual or capacitive keys that need the corresponding behavior.
 
-For a stylus, check event classification and the full tool lifecycle: hover enter/move/exit, tip down/move/up, pressure range, tilt, eraser identity and stylus buttons. Android maps Linux pen tool and button events into MotionEvent tool types and button states. Verify each advertised capability with a test app that records MotionEvent fields; check both palm rejection and finger/stylus coexistence. If a pen uses Bluetooth for buttons or remote features, test the Bluetooth path separately from the digitizer path.
+For a stylus, check event classification and the full tool lifecycle: hover enter/move/exit, tip down/move/up, pressure range, tilt, eraser identity and stylus buttons. Android maps Linux pen tool and button events into MotionEvent tool types and button states. Verify each advertised capability with a test app that records MotionEvent fields; check both palm rejection and finger/stylus coexistence. If a pen uses Bluetooth for buttons or remote features, test the Bluetooth path separately from the digitizer path. When the pen or keyboard of your device works, [[Pen and Keyboard Settings]] gives it a page in Settings.
 
 For keyboards, use `.kcm` only when the physical layout needs a character mapping. Validate the exact `.kl`, `.kcm`, `.idc` and virtual key files with AOSP's `validatekeymaps` tool:
 

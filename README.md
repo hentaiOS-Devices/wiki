@@ -13,6 +13,11 @@ the same file, so a page must also make sense as plain text.
 The two directories have different forms. `user` has short pages with their place in the menu at the top of the file.
 `maintainers` is an Obsidian vault: open that directory as a vault.
 
+## Rules for agents
+
+An agent often gets one page alone. So the site puts the callout of the start page (`user/index.md` or
+`maintainers/Start Here.md`) at the top of each page that an agent gets. Keep it short. Without it, the build stops.
+
 ## Write a note for maintainers
 
 One file is one note. Its name is the title and the address: `references/Build AOSP.md` is `/maintainers/build-aosp/`.
@@ -46,8 +51,7 @@ The top of the file:
 
 The icons and pictures are part of the site. Use a name that another page uses, or ask us for a new one.
 
-`index.md` is the start page. Its `groups` are the parts of the menu, in order. Its text goes only into `llms.txt`, as
-rules for an agent.
+`index.md` is the start page. Its `groups` are the parts of the menu, in order. Its text goes only to agents.
 
 The rest is Markdown:
 

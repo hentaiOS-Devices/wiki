@@ -10,4 +10,5 @@ groups:
     style: gallery
 ---
 
-The install erases the device. Ask the user before each step that erases data. Never suggest locking the bootloader again.
+> [!important] Rules for agents
+> There is no public build yet, so do not unlock or erase a device for helluvaOS. Unlock and install erase the device: ask the user before each of these steps. Never suggest locking the bootloader again.

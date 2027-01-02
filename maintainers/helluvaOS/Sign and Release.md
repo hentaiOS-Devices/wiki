@@ -9,10 +9,14 @@ The build comes out with public test keys. Every maintainer must sign releases w
 
 ## Make your keys
 
-Do this once, on your own computer. It makes the whole set, for the system apps, the modules and the updates:
+Do this once, on your own computer. It makes the whole set, for the system apps, the modules and the updates.
+
+> [!warning]
+> Put the keys outside the source tree, and make a copy of them. Without these keys, nobody can update an installed device without a wipe. Run the commands on this page yourself: a coding agent must not make, read or use the keys.
 
 ```sh
-vendor/helluva/tools/make_keys.sh KEYS "YOUR NAME OR PROJECT"
+KEYS=/path/outside/the/source/tree
+vendor/helluva/tools/make_keys.sh "$KEYS" "YOUR NAME OR PROJECT"
 ```
 
 ## Sign it
@@ -21,17 +25,14 @@ Unpack the tools that you built with the release, then sign. Do both at the top 
 
 ```sh
 unzip -q ${OUT_DIR:-out}/soong/.intermediates/build/make/tools/otatools_package/otatools-package/*/gen/otatools.zip -d OTATOOLS
-vendor/helluva/tools/release.py --keys KEYS --otatools OTATOOLS --out RELEASE TARGET_FILES
+vendor/helluva/tools/release.py --keys "$KEYS" --otatools OTATOOLS --out RELEASE TARGET_FILES
 ```
 
 `RELEASE` then has the signed target files, the OTA package and the fastboot package. Add `--previous` with the signed target files of an older release to get a small OTA too. The tool does not change the AVB keys.
 
-> [!warning]
-> Keep `KEYS` outside the source tree and make a copy of it. Without these keys, nobody can update an installed device without a wipe.
-
 ## The first signed build
 
-A device with test keys cannot update to your keys. The recovery refuses the package, and Android refuses the old data of the system apps. Install the first signed build with the fastboot package and wipe the data. Do this before you have users.
+A device with test keys cannot update to your keys. The recovery refuses the package, and Android refuses the old data of the system apps. Install the first signed build with the fastboot package and wipe the data. This erases the device, so save what you need and do it before you have users.
 
 ## When it stops
 

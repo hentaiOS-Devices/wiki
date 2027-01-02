@@ -9,6 +9,9 @@ next: install
 
 A locked bootloader starts only the system of the brand. You unlock it once, and it erases everything on the device.
 
+> [!WARNING]
+> This erases photos, chats, apps and accounts. Save them first, and check that your device is on the [supported list](devices.md).
+
 ## On the device
 
 1. **Turn on Developer options.** Open Settings, then About, and tap Build number seven times.
@@ -25,9 +28,6 @@ fastboot flashing unlock
 ```
 
 The device shows a warning. Confirm it with the buttons of the device. Leave the cable in until the device has restarted.
-
-> [!WARNING]
-> This erases photos, chats, apps and accounts. Save them first.
 
 ## If your brand does it differently
 

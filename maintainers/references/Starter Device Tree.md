@@ -55,6 +55,7 @@ Register the product first. Add a `COMMON_LUNCH_CHOICES` shortcut only after the
 $(error exampletab: select the AOSP product base for this branch and device)
 
 $(call inherit-product, device/examplecorp/exampletab/device.mk)
+$(call inherit-product, vendor/helluva/products/helluva_tablet.mk)
 
 PRODUCT_NAME := helluva_exampletab
 PRODUCT_DEVICE := exampletab
@@ -63,7 +64,7 @@ PRODUCT_MODEL := Example Tablet
 PRODUCT_MANUFACTURER := ExampleCorp
 ```
 
-Place product-level helluvaOS customizations here for the first target. Move truly shared choices to a helluvaOS product fragment once another supported product needs them. Inherit the AOSP base for the selected board and form factor explicitly.
+[[Add a Device]] has the complete file with the AOSP base for helluvaOS, and [[Product Files]] has the file for a phone or a foldable. Put the choices for this device in `device.mk`.
 
 ### BoardConfig.mk
 

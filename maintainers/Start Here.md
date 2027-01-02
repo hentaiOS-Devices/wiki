@@ -14,7 +14,7 @@ tags:
 This wiki follows Google's AOSP workflow for building helluvaOS and bringing up its devices. Each note answers one question. Read only the note for your current decision.
 
 > [!important] Rules for each device
-> Never tell a user to lock the bootloader again. Keep release keys outside the source tree, and never put them in a repository, a log or a message.
+> Never tell a user to lock the bootloader again. Keep release keys outside the source tree, and never put them in a repository, a log or a message. A coding agent asks its maintainer before each unlock, flash, reboot, wipe, push and release, does not touch the release keys, and follows [[Maintainer Requirements#Coding agents]].
 
 New maintainer? Start with [[Apply]], then [[First Maintainer Run]]. It takes you from build inputs through the first device checks.
 
@@ -40,6 +40,7 @@ New maintainer? Start with [[Apply]], then [[First Maintainer Run]]. It takes yo
 | Add mobile data or calls to a tablet | [[Tablets with a Modem]] |
 | Describe the hinge, the states and the displays | [[Foldables]] |
 | Use a GPS receiver on a device without a GNSS chip | [[External GNSS Receivers]] |
+| Give your own pen or keyboard a page in Settings | [[Pen and Keyboard Settings]] |
 
 ## Design the device
 

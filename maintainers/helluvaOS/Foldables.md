@@ -31,8 +31,8 @@ config_unfoldTransitionEnabled
 ```
 
 > [!warning]
-> `config_perDeviceStateRotationLockDefaults` must have four entries, in this order: folded, half folded, unfolded, rear display. With another number, Settings doesn't show the auto-rotate switches.
+> Settings shows the auto-rotate switches only if it has one description for each state that `config_perDeviceStateRotationLockDefaults` lists. The list of descriptions is empty at first, so you must fill it.
 
-## Other states
+## The auto-rotate switches
 
-A device with other states must also replace `config_settableAutoRotationDeviceStatesDescriptions` of Settings, in an overlay on `product`.
+Replace `config_settableAutoRotationDeviceStatesDescriptions` of Settings, in an overlay on `product`. Use the same number of entries and the same order as in `config_perDeviceStateRotationLockDefaults`, for example folded, half folded, unfolded, rear display. Write `@null` for a state that needs no switch.

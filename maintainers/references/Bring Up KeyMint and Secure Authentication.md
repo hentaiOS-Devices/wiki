@@ -61,7 +61,7 @@ On the device, check these behaviors:
 - Sign and verify data, encrypt and decrypt data, and check that invalid authorizations fail.
 - Confirm hardware-backed keys report the expected security level. Check attestation only when the product supports the requested attestation path.
 - Create an authentication-bound key. Verify it fails before authentication and succeeds after the required credential or biometric authentication.
-- Enroll and verify credentials; exercise wrong credentials, retry throttling, credential changes, user removal, reboot and factory reset.
+- Enroll and verify credentials; exercise wrong credentials, retry throttling, credential changes, user removal, reboot and factory reset. These erase data, so use a test device and ask its owner first.
 - If Weaver is present, test slot lifecycle and rate limiting. VTS does not cover every long timeout; inspect the trusted implementation and run suitable device tests for all configured timeout tiers.
 - If StrongBox is declared, request a StrongBox-backed key and verify that operations use that security level instead of silently falling back to the TEE.
 - Check file-based encryption and user data unlock after clean boot, credential change and OTA upgrade.

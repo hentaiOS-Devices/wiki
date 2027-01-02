@@ -7,7 +7,7 @@ tags:
 # Plan the First Manifest
 
 > [!info] The helluvaOS manifest exists
-> [[Get the Source]] has it. Use this page to plan the device, kernel and vendor projects that you add to it, or to move to another Android release.
+> [[Get the Source]] has it. For helluvaOS, your device, kernel and vendor projects go into a local manifest, as that note says. Use this page to plan them, to make a manifest for another project, or to move to another Android release.
 
 ## Choose the first build baseline
 
@@ -29,7 +29,7 @@ tags:
 
 ## Structure the shared manifest
 
-Use a version-controlled manifest repository as the build entry point. Keep the selected AOSP platform project list and helluvaOS project additions in separate manifest files, then include both from the default manifest. This keeps platform baseline updates separate from helluvaOS repository additions.
+This is a general layout. The helluvaOS manifest has other file names. Use a version-controlled manifest repository as the build entry point. Keep the selected AOSP platform project list and helluvaOS project additions in separate manifest files, then include both from the default manifest. This keeps platform baseline updates separate from helluvaOS repository additions.
 
 ```text
 manifest repository
@@ -53,7 +53,7 @@ Keep the Android and kernel source manifests distinct when the kernel has its ow
 
 Keep the actual AOSP project list aligned to the chosen Android release. Update the AOSP baseline file from the selected AOSP manifest when moving releases, then review helluvaOS project paths and branches against that release. For a release such as Android 17 QPR2, set the default revision to `android17-qpr2-release`; keep the moving `android-latest-release` name in planning notes, not as the shared build's implicit project revision.
 
-Use `.repo/local_manifests/*.xml` for maintainer experiments. Repo marks those projects as `local::`; the files do not travel with the manifest repository. A supported device build must use the shared manifest inputs or explicitly list the required local overlay in its build instructions. Check the assembled checkout with `repo list`, then confirm the expected product, kernel and BSP paths exist before starting the build.
+Repo marks projects from `.repo/local_manifests/*.xml` as `local::`; the files do not travel with the manifest repository. A supported helluvaOS device must therefore publish its local manifest with its build instructions, so that another maintainer can repeat the build. Check the assembled checkout with `repo list`, then confirm the expected product, kernel and BSP paths exist before starting the build.
 
 ## First evidence sequence
 
