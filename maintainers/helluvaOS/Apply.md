@@ -20,4 +20,4 @@ You sign your releases with [[Sign and Release|your own keys]]. We never share o
 
 ## Where
 
-Write to us on [Telegram](https://t.me/hentaiOS). After we say yes, you get access to the repositories that are not public.
+Write to us on [Telegram](https://t.me/hentaiOS). After we say yes, you get access to the repositories.
