@@ -5,7 +5,7 @@ tags:
 
 # Apply
 
-You keep one device alive: you build it, you test it, and you answer when it breaks. We need to know a few things first.
+You keep one device alive: you build it, you test it, and you answer when it breaks. Read the [[Maintainer Requirements]] first. Then we need to know a few things.
 
 ## Tell us
 

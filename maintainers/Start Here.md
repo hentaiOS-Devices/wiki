@@ -22,6 +22,7 @@ New maintainer? Start with [[Apply]], then [[First Maintainer Run]]. It takes yo
 
 | If you need to… | Start with |
 | --- | --- |
+| Know what we ask of a maintainer and of each build | [[Maintainer Requirements]] |
 | Tell us which device you have and get access | [[Apply]] |
 | Get the manifest and sync the source | [[Get the Source]] |
 | Set up a checkout and run your first build | [[First Maintainer Run]] |
