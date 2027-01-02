@@ -22,7 +22,7 @@ Build the registered helluvaOS product on your own builder. Use the matching phy
 
 ## 2. Sync and build
 
-On a new, empty source directory, fill in `manifest_url`, `manifest_ref`, and `manifest_file` with the published project values. Use the project's named file, or `default.xml` when that is what it publishes. Google's current plain AOSP flow uses `repo init --partial-clone --no-use-superproject` and `repo sync -c -j8`; follow the helluvaOS manifest's Repo instructions for its project checkout. Resolve sync failures before building. See [AOSP source download](https://source.android.com/docs/setup/download).
+For helluvaOS, use the commands in [[Get the Source#Sync the tree]] and skip the block below. For another project, on a new, empty source directory, fill in `manifest_url`, `manifest_ref`, and `manifest_file` with the published project values. Use the project's named file, or `default.xml` when that is what it publishes. Google's current plain AOSP flow uses `repo init --partial-clone --no-use-superproject` and `repo sync -c -j8`. Resolve sync failures before building. See [AOSP source download](https://source.android.com/docs/setup/download).
 
 ```bash
 (

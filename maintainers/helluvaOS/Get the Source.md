@@ -15,6 +15,8 @@ The manifest is Android with our changes on top. Some of our repositories are op
 
 ## Sync the tree
 
+Your computer needs the [AOSP host requirements](https://source.android.com/docs/setup/start/requirements) and the `repo` tool.
+
 ```sh
 repo init -u https://github.com/helluvaOS/platform_manifest -b Crimson
 repo sync -c -j4

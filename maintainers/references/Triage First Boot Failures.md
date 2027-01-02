@@ -41,6 +41,18 @@ Keep the first relevant timestamp and read forward until the first fatal error. 
 - `hwservicemanager` or `servicemanager` registration errors: compare instance names and interface versions with the effective VINTF files, then check whether the provider process started and stayed alive.
 - Client timeout with a registered service: inspect the client request, provider logs and firmware response, then repeat the operation through the client after fixing the first failed boundary.
 
+### The boot animation does not end
+
+The kernel and init work, and the framework does not finish its start. If adb answers, read the state before you restart the device:
+
+```sh
+adb shell getprop init.svc.zygote
+adb shell getprop sys.boot_completed
+adb logcat -b all -d > boot.log
+```
+
+If `init.svc.zygote` shows `restarting`, or the process ID of `system_server` changes, the system server crashes again and again. Find the first `FATAL EXCEPTION IN SYSTEM PROCESS` in `boot.log`. The reason is often in the lines before it, not in the crash itself. If nothing crashes, look for the service or HAL that the system server waits for. If adb does not answer, use pstore.
+
 For offline build checks, use the selected branch's VINTF host tools on target-files. For a device-only issue, inspect the exact running build and collect logs around the operation. Do not infer that a missing log means success; identify the expected event and confirm it with the relevant state or client operation.
 
 ## Recover the previous kernel log with pstore

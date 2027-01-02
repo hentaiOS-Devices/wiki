@@ -38,7 +38,7 @@ For helluvaOS, begin with one public device project and one private BSP project 
 
 ## Private project manifest entry
 
-Add the project to the reviewed product manifest. Use a repository path that matches the inheritance line in the device product. For example:
+Add the project to the [[Get the Source#Your own repositories|local manifest]] of your device. Use a repository path that matches the inheritance line in the device product. For example:
 
 ```xml
 <remote name="helluva-private" fetch="ssh://git.example.org/helluva" />
