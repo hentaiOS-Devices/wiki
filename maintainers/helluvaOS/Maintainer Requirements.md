@@ -36,7 +36,7 @@ Read this before you [[Apply]]. "Must" is a rule. "Should" is what we strongly r
 
 ## Before you ship a build
 
-- At least three testers must test it on their own unit of that device. You do not count as a tester, and members of the core team do not count.
+- At least three testers must test it on their own unit of that device. You do not count as a tester.
 - You must test all hardware and software functions. [[Check a Build]] comes first, then the device.
 - You must check performance and memory use, as below.
 - You must publish a changelog for each build. It should make sense to a user who does not know the technical terms.
