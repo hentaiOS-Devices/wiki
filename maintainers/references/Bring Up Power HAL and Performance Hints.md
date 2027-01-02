@@ -70,6 +70,46 @@ Run the selected branch's Power HAL VTS target (AIDL branches currently provide 
 
 Use `dumpsys power` and the branch's service diagnostics to inspect framework state. Use Perfetto power, scheduler and frequency tracks to correlate requests and responses. Inspect available kernel controls read-only; avoid manual writes during a measured run because they bypass normal policy. For a list of available trace events and targeted kernel probes, see [[Use BPF for Targeted Tracing]].
 
+## The helluvaOS Power HAL
+
+Qualcomm and Pixel devices can use the same HAL: `power-libperfmgr` in `hardware/google/pixel`. Your device supplies its own `powerhint.json`.
+
+### End the touch boost early
+
+A touch starts a boost. The HAL ends it when the screen stops drawing, and needs one of these to know that:
+
+- An `idle_state` node from the display driver. Older Pixels have one.
+- The `retire_frame_event` nodes of the Qualcomm display driver. The HAL uses them when there is no `idle_state`, and ends the boost after 160 ms without a new frame.
+
+With neither, every boost runs for its full time, at least 1.4 s by default.
+
+For the Qualcomm nodes:
+
+1. Label each `retire_frame_event` node in `genfs_contexts`, for example as `vendor_sysfs_graphics`, and let `hal_power_default` read it.
+2. Do not set `vendor.powerhal.disp.idle_support=false`. It turns off the whole mechanism.
+3. To change the 160 ms, set `vendor.powerhal.disp.frame_quiet_ms`. Use `0` to get the old timer back. The HAL reads it when it starts.
+
+On one SM8550 device this cut boost time by about 40% for taps on a still screen, and about 13% for flings in a list. That is boost time, not battery life.
+
+### CPU and GPU headroom
+
+Games ask for headroom to learn how much CPU and GPU capacity is left. Turn it on with:
+
+```make
+PRODUCT_VENDOR_PROPERTIES += ro.vendor.powerhal.headroom=true
+```
+
+> [!warning]
+> Only set this on an Adreno GPU. Tensor GPUs give the HAL no reliable busy time, so leave it off on Pixel.
+
+The property turns on both or neither, because the CTS headroom tests expect both. We have not run CTS with it.
+
+### Check your device
+
+- `dumpsys android.hardware.power.IPower/default` lists how long each hint was active. Read the `INTERACTION` time before and after a fixed set of taps.
+- To compare old and new behavior, change `frame_quiet_ms` on one build and restart the HAL. Keep the same screen in every run: a stray tap that opens another page ruins the comparison.
+- `dumpsys performance_hint` shows both headroom values. The first reading is `NaN`. Read again after a few seconds.
+
 ## Sources
 
 - AOSP, [Power HAL AIDL default implementation](https://android.googlesource.com/platform/hardware/interfaces/+/refs/heads/main/power/aidl/default/Power.cpp)
